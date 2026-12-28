@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#121216" />
+    <meta
+      name="description"
+      content="Design animated landscapes in Natural and Pixel art styles, save wallpapers, and export seamless 8-second GIFs. Duskline runs entirely in your browser."
+    />
+    <title>Duskline · Animated wallpaper studio</title>
+    <link rel="icon" href="sun.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="landscape.js"></script>
+    <script defer src="natural.js"></script>
+    <script defer src="gif.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand"><img src="sun.svg" width="40" height="40" alt="" />Duskline</div>
+        <span class="subtitle">Wallpaper studio</span>
+        <nav aria-label="Wallpaper actions">
+          <button id="saved" class="quiet" aria-label="Saved scenes">
+            <i data-icon="bookmark"></i><span>Saved</span>
+          </button>
+          <button id="share" class="quiet" aria-label="Share scene">
+            <i data-icon="link"></i><span>Share</span>
+          </button>
+          <button id="export" class="accent"><i data-icon="download"></i>Export</button>
+        </nav>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="workspace">
+        <div class="titlebar">
+          <h1 id="name">Ember Lake</h1>
+          <button
+            id="favorite"
+            class="icon"
+            aria-pressed="false"
+            title="Save scene"
+            aria-label="Save scene"
+          >
+            <i data-icon="heart"></i>
+          </button>
+          <div class="history">
+            <button id="undo" class="icon" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+              <i data-icon="undo"></i>
+            </button>
+            <button id="redo" class="icon" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled>
+              <i data-icon="redo"></i>
+            </button>
+          </div>
+          <button id="shuffle" class="outline" aria-label="Randomize scene">
+            <i data-icon="dice"></i><span>Randomize</span>
+          </button>
+        </div>
+        <div id="player">
+          <div class="frame">
+            <canvas
+              id="art"
+              width="384"
+              height="216"
+              aria-label="Live pixel landscape"
+              role="img"
+            ></canvas>
+          </div>
+          <div class="transport">
+            <button id="play" class="icon" title="Pause (Space)" aria-label="Pause">
+              <i data-icon="pause"></i>
+            </button>
+            <input id="timeline" aria-label="Animation frame" type="range" min="0" max="99" value="0" />
+            <div class="time"><span id="elapsed">0:00</span> <span class="slash">/</span> 0:08</div>
+            <span class="divider"></span>
+            <label class="ratio"
+              ><i data-icon="ratio"></i
+              ><select id="ratio" aria-label="Aspect ratio">
+                <option>16:9</option>
+                <option>9:16</option>
+                <option>1:1</option>
+                <option>4:3</option>
+                <option>21:9</option></select
+              ><i data-icon="chevron"></i
+            ></label>
+            <button id="expand" class="icon" title="Full screen (F)" aria-label="Full screen">
+              <i data-icon="expand"></i>
+            </button>
+          </div>
+        </div>
+        <section class="scenes">
+          <h2>Scenes <button class="quiet" id="browse">View all 10</button></h2>
+          <div id="scenes" class="scene-list" role="group" aria-label="Scene presets"></div>
+        </section>
+      </div>
+      <aside>
+        <div class="aside-title">
+          <h2><i data-icon="tune"></i>Customize</h2>
+          <button id="reset" class="icon" aria-label="Reset scene" title="Reset scene">
+            <i data-icon="reset"></i>
+          </button>
+        </div>
+        <div class="controls">
+          <section class="colors">
+            <div id="style" role="group" aria-label="Rendering style">
+              <button aria-pressed="true">Natural</button><button aria-pressed="false">Pixel art</button>
+            </div>
+            <h3>Color palette <span id="colorName">Sunset</span></h3>
+            <div id="palettes" role="group" aria-label="Color palette"></div>
+          </section>
+          <section class="sky">
+            <label for="sun"
+              ><i id="sunIcon" data-icon="sun"></i><span id="sunText">Sun height</span
+              ><output for="sun" id="sunVal">44%</output></label
+            >
+            <input type="range" id="sun" min="0" max="100" value="44" />
+            <label for="cloud"
+              ><i data-icon="cloud"></i>Cloud cover<output for="cloud" id="cloudVal">48%</output></label
+            >
+            <input type="range" id="cloud" min="0" max="100" value="48" />
+          </section>
+          <section class="weather">
+            <h3>Weather</h3>
+            <div id="weather" role="group" aria-label="Weather">
+              <button aria-pressed="true"><i data-icon="sun"></i>Clear</button>
+              <button aria-pressed="false"><i data-icon="rain"></i>Rain</button>
+              <button aria-pressed="false"><i data-icon="snow"></i>Snow</button>
+              <button aria-pressed="false"><i data-icon="fireflies"></i>Fireflies</button>
+            </div>
+          </section>
+          <section class="details">
+            <h3>Scene details</h3>
+            <div id="switches"></div>
+          </section>
+          <section class="seed">
+            <label for="seed"><i data-icon="hash"></i>Seed</label>
+            <div>
+              <input
+                id="seed"
+                type="text"
+                inputmode="numeric"
+                spellcheck="false"
+                maxlength="6"
+                pattern="[0-9]{1,6}"
+                aria-label="Landscape seed"
+              />
+              <button
+                class="icon"
+                id="reroll"
+                title="Generate new terrain"
+                aria-label="Generate new terrain"
+              >
+                <i data-icon="shuffle"></i>
+              </button>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </main>
+    <footer class="shell">
+      <button id="about" class="quiet"><i data-icon="code"></i>Open source</button>
+      <button id="help" class="quiet"><i data-icon="keyboard"></i>Shortcuts</button>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="dialog-title">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" aria-label="Close" class="icon"><i data-icon="close"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
